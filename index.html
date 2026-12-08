@@ -36,10 +36,9 @@
       background-color: var(--blanco-hueso);
       color: var(--texto-principal);
       line-height: 1.45;
-      padding-bottom: 36px;
+      padding-bottom: 40px;
     }
 
-    /* Encabezado principal */
     header {
       background: linear-gradient(135deg, var(--rojo-carmesi), var(--rojo-oscuro));
       color: #FFFFFF;
@@ -61,7 +60,6 @@
       color: #FCEFD5;
     }
 
-    /* Barra de navegación por pestañas grandes */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -80,6 +78,7 @@
       background-color: var(--blanco-tarjeta);
       color: var(--texto-principal);
       cursor: pointer;
+      min-height: 48px;
       transition: all 0.15s ease;
     }
 
@@ -90,7 +89,6 @@
       box-shadow: 0 3px 8px rgba(155, 27, 48, 0.25);
     }
 
-    /* Contenedor central */
     .container {
       max-width: 560px;
       margin: 14px auto 0;
@@ -116,6 +114,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .badge-dorado {
@@ -125,11 +124,11 @@
       font-family: sans-serif;
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    /* Catálogo de servicios */
     .servicio-item {
       border: 1px solid var(--borde);
       background-color: var(--blanco-hueso);
@@ -138,14 +137,14 @@
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .servicio-info {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
     }
 
     .servicio-nombre {
@@ -162,45 +161,76 @@
 
     .servicio-precio {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--rojo-carmesi);
       white-space: nowrap;
       background-color: var(--dorado-suave);
-      padding: 4px 9px;
+      padding: 5px 9px;
       border-radius: 8px;
       border: 1px solid var(--dorado);
     }
 
-    .servicio-controles {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--borde);
+    /* Selector de rangos de horas (1h, 2h, 3h, 4h, 5h) */
+    .rango-horas-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--texto-secundario);
+      margin-bottom: 6px;
+      display: block;
     }
 
-    .horas-selector {
-      display: flex;
-      align-items: center;
+    .rango-horas-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
 
-    .horas-selector label {
-      font-size: 0.84rem;
-      font-weight: 600;
+    .hora-chip-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hora-chip-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 9px;
+      border: 1.5px solid var(--borde);
+      background-color: #FFFFFF;
+      color: var(--texto-principal);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .hora-chip-input:checked + .hora-chip-btn {
+      background-color: var(--dorado-suave);
+      border-color: var(--dorado);
+      color: var(--rojo-carmesi);
+      box-shadow: inset 0 0 0 1px var(--dorado);
+    }
+
+    .servicio-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--borde);
+    }
+
+    .subtotal-estimado {
+      font-size: 0.85rem;
       color: var(--texto-secundario);
     }
 
-    .horas-input {
-      width: 68px;
-      padding: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      text-align: center;
-      border: 1.5px solid var(--borde);
-      border-radius: 8px;
-      background-color: #FFFFFF;
+    .subtotal-estimado strong {
+      color: var(--texto-principal);
+      font-size: 0.95rem;
     }
 
     .btn-agregar {
@@ -208,7 +238,7 @@
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 10px 16px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
@@ -220,12 +250,11 @@
       transform: scale(0.99);
     }
 
-    /* Carrito */
     .carrito-vacio {
       text-align: center;
       color: var(--texto-secundario);
       font-size: 0.9rem;
-      padding: 14px 6px;
+      padding: 14px 8px;
       background-color: var(--blanco-hueso);
       border-radius: 10px;
     }
@@ -235,7 +264,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--borde);
       font-size: 0.92rem;
     }
@@ -249,14 +278,13 @@
       color: var(--rojo-carmesi);
       border: 1px solid #E5B8C0;
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      padding: 7px 11px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      min-height: 36px;
+      min-height: 38px;
     }
 
-    /* Formulario */
     .form-group {
       margin-bottom: 12px;
     }
@@ -267,6 +295,12 @@
       font-size: 0.9rem;
       margin-bottom: 5px;
       color: var(--texto-principal);
+    }
+
+    .ayuda-campo {
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+      margin-top: 4px;
     }
 
     .form-control {
@@ -298,7 +332,6 @@
       display: block;
     }
 
-    /* Resumen de totales */
     .totales-box {
       background-color: var(--crema-suave);
       border: 1.5px solid var(--dorado);
@@ -325,7 +358,6 @@
       margin-top: 6px;
     }
 
-    /* Botones principales grandes */
     .btn-whatsapp {
       width: 100%;
       padding: 15px;
@@ -358,6 +390,20 @@
       margin-top: 8px;
     }
 
+    .btn-limpiar {
+      width: 100%;
+      padding: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background-color: var(--rojo-suave);
+      color: var(--rojo-carmesi);
+      border: 1px solid #E5B8C0;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 42px;
+      margin-top: 8px;
+    }
+
     .alerta-ok {
       background-color: var(--verde-fondo);
       color: var(--verde-ok);
@@ -371,7 +417,6 @@
       text-align: center;
     }
 
-    /* Panel de la emprendedora */
     .hidden {
       display: none !important;
     }
@@ -415,7 +460,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.84rem;
-      min-width: 500px;
+      min-width: 520px;
     }
 
     th {
@@ -450,7 +495,7 @@
   <!-- ENCABEZADO DE MARCA -->
   <header>
     <h1>Roll-In-Time</h1>
-    <p>Tu aventura de rol en mesa o virtual, lista en minutos</p>
+    <p>Tu aventura de rol en mesa o virtual, sin idas y venidas por chat</p>
   </header>
 
   <!-- NAVEGACIÓN PRINCIPAL -->
@@ -468,31 +513,31 @@
        ======================================================================== -->
   <main id="vistaCliente" class="container">
 
-    <!-- 1. Catálogo de 5 servicios -->
+    <!-- 1. Catálogo de 5 servicios con selección rápida por rangos de horas (1h a 5h) -->
     <section class="card">
       <div class="card-title">
-        <span>1. Elige tu experiencia</span>
-        <span class="badge-dorado">Tarifa por hora</span>
+        <span>1. Elige experiencia y horas</span>
+        <span class="badge-dorado">1h a 5h máx.</span>
       </div>
       <div id="listaServicios"></div>
+      <div id="errorCarrito" class="error-msg">Agrega al menos un servicio al carrito antes de enviar tu pedido.</div>
     </section>
 
     <!-- 2. Carrito de reserva -->
     <section class="card">
       <div class="card-title">
         <span>2. Tu carrito</span>
-        <span id="contadorItems" class="badge-dorado">0 items</span>
+        <span id="contadorHorasCarrito" class="badge-dorado">0 horas</span>
       </div>
       <div id="contenedorCarrito">
-        <p class="carrito-vacio">Aún no agregas servicios. Elige las horas arriba y toca "Agregar".</p>
+        <p class="carrito-vacio">Aún no agregas servicios. Toca un rango de horas (1h a 5h) y presiona "Agregar".</p>
       </div>
-      <div id="errorCarrito" class="error-msg">Agrega al menos un servicio al carrito antes de enviar.</div>
     </section>
 
     <!-- 3. Datos de reserva y modalidad -->
     <section class="card">
       <div class="card-title">
-        <span>3. Datos de tu reserva</span>
+        <span>3. Datos y modalidad</span>
       </div>
 
       <form id="formPedido" novalidate>
@@ -530,9 +575,10 @@
         </div>
 
         <div class="form-group" id="grupoDireccion">
-          <label for="direccion">Dirección o referencia de mesa *</label>
-          <input type="text" id="direccion" class="form-control" placeholder="Ej. Av. Caminos del Inca 450 / Sala virtual Discord" />
-          <div id="errDireccion" class="error-msg">Ingresa una dirección o referencia válida para coordinar.</div>
+          <label id="etiquetaDireccion" for="direccion">Sala o enlace virtual de preferencia *</label>
+          <input type="text" id="direccion" class="form-control" placeholder="Ej. Discord / Google Meet o turno tarde" />
+          <div id="ayudaDireccion" class="ayuda-campo">En modalidad virtual puedes indicar plataforma o franja horaria deseada.</div>
+          <div id="errDireccion" class="error-msg">Ingresa una dirección o referencia válida (mínimo 5 caracteres).</div>
         </div>
 
         <div class="form-group">
@@ -544,7 +590,11 @@
         <!-- Totales en soles -->
         <div class="totales-box">
           <div class="total-fila">
-            <span>Subtotal servicios (<span id="resumenHoras">0</span> h):</span>
+            <span>Total de horas reservadas:</span>
+            <strong id="resumenHoras">0 h</strong>
+          </div>
+          <div class="total-fila">
+            <span>Subtotal servicios:</span>
             <strong id="subtotalTexto">S/ 0.00</strong>
           </div>
           <div class="total-fila">
@@ -572,7 +622,6 @@
        ======================================================================== -->
   <section id="vistaAdmin" class="container hidden">
 
-    <!-- Pantalla de ingreso con clave -->
     <div id="adminLoginCard" class="card">
       <div class="card-title">
         <span>Acceso Emprendedora</span>
@@ -591,7 +640,6 @@
       </p>
     </div>
 
-    <!-- Contenido del panel una vez desbloqueado -->
     <div id="adminContenido" class="hidden">
       <div class="card">
         <div class="card-title">
@@ -612,6 +660,10 @@
 
         <button type="button" class="btn-secundario" onclick="exportarCSV()">
           Exportar pedidos a CSV (Excel)
+        </button>
+
+        <button type="button" class="btn-limpiar" onclick="restaurarPedidosEjemplo()">
+          Restaurar pedidos de ejemplo
         </button>
       </div>
 
@@ -651,7 +703,11 @@
     const WHATSAPP_NEGOCIO = "51987654321";
 
     // Clave para guardar y leer pedidos en el almacenamiento local del navegador
-    const STORAGE_KEY = "roll_in_time_pedidos_v1";
+    const STORAGE_KEY = "roll_in_time_pedidos_v2";
+
+    // Rangos permitidos por bloque de reserva: 1h, 2h, 3h, 4h y máximo 5h
+    const RANGOS_HORAS = [1, 2, 3, 4, 5];
+    const MAX_HORAS_POR_SERVICIO = 5;
 
     // Catálogo fijo de los 5 servicios solicitados
     const CATALOGO_SERVICIOS = [
@@ -699,20 +755,10 @@
       return `${anio}-${mes}-${dia}`;
     }
 
-    // Precargar 3 pedidos de ejemplo si aún no existen datos en localStorage
-    function inicializarDatosEjemplo() {
-      const existentes = localStorage.getItem(STORAGE_KEY);
-      if (existentes) {
-        try {
-          const parsed = JSON.parse(existentes);
-          if (Array.isArray(parsed) && parsed.length > 0) return;
-        } catch (e) {
-          // Si estuviera corrupto, se reinicia con los ejemplos
-        }
-      }
-
+    // Generar lista de 3 pedidos de ejemplo
+    function crearPedidosEjemplo() {
       const hoy = obtenerFechaHoyISO();
-      const pedidosPrueba = [
+      return [
         {
           id: "PED-001",
           nombre: "Camila Rojas",
@@ -721,7 +767,7 @@
           distrito: "Surco",
           direccion: "Av. Primavera 1240, Surco",
           fechaEntrega: hoy,
-          items: [{ nombre: "Paquete Starter", precioHora: 25, horas: 2, subtotal: 50 }],
+          items: [{ id: "starter", nombre: "Paquete Starter", precioHora: 25, horas: 2, subtotal: 50 }],
           totalHoras: 2,
           subtotalServicios: 50,
           costoModalidad: 10,
@@ -735,7 +781,7 @@
           distrito: "San Miguel",
           direccion: "Calle Mantaro 310, San Miguel",
           fechaEntrega: hoy,
-          items: [{ nombre: "Dungeon Master", precioHora: 200, horas: 2, subtotal: 400 }],
+          items: [{ id: "dungeon_master", nombre: "Dungeon Master", precioHora: 200, horas: 2, subtotal: 400 }],
           totalHoras: 2,
           subtotalServicios: 400,
           costoModalidad: 10,
@@ -749,65 +795,123 @@
           distrito: "Virtual",
           direccion: "Sala privada en Discord",
           fechaEntrega: hoy,
-          items: [{ nombre: "Paquete One-Shot", precioHora: 40, horas: 3, subtotal: 120 }],
+          items: [{ id: "oneshot", nombre: "Paquete One-Shot", precioHora: 40, horas: 3, subtotal: 120 }],
           totalHoras: 3,
           subtotalServicios: 120,
           costoModalidad: 0,
           total: 120
         }
       ];
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidosPrueba));
     }
 
-    // Renderizar las tarjetas del catálogo de 5 servicios
+    // Precargar 3 pedidos de ejemplo si aún no existen datos en localStorage
+    function inicializarDatosEjemplo() {
+      const existentes = localStorage.getItem(STORAGE_KEY);
+      if (existentes) {
+        try {
+          const parsed = JSON.parse(existentes);
+          if (Array.isArray(parsed) && parsed.length > 0) return;
+        } catch (e) {
+          // Si estuviera corrupto, se reinicia con los ejemplos
+        }
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(crearPedidosEjemplo()));
+    }
+
+    // Restaurar manualmente los pedidos de ejemplo desde el panel
+    function restaurarPedidosEjemplo() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(crearPedidosEjemplo()));
+      renderizarPanelAdmin();
+    }
+
+    // Obtener las horas seleccionadas (1 a 5) para una tarjeta de servicio
+    function obtenerHorasSeleccionadasServicio(servicioId) {
+      const marcada = document.querySelector(`input[name="horas_${servicioId}"]:checked`);
+      const horas = marcada ? parseInt(marcada.value, 10) : 1;
+      if (isNaN(horas) || horas < 1) return 1;
+      return Math.min(horas, MAX_HORAS_POR_SERVICIO);
+    }
+
+    // Actualizar el subtotal estimado mostrado en cada tarjeta al cambiar de rango de horas
+    function actualizarEstimadoServicio(servicioId, precioHora) {
+      const horas = obtenerHorasSeleccionadasServicio(servicioId);
+      const spanSubtotal = document.getElementById(`estimado_${servicioId}`);
+      if (spanSubtotal) {
+        spanSubtotal.textContent = `S/ ${(precioHora * horas).toFixed(2)}`;
+      }
+    }
+
+    // Renderizar las tarjetas del catálogo con botones de rangos de 1h, 2h, 3h, 4h y 5h
     function renderizarCatalogo() {
       const contenedor = document.getElementById("listaServicios");
-      contenedor.innerHTML = CATALOGO_SERVICIOS.map((srv) => `
-        <article class="servicio-item">
-          <div class="servicio-info">
+      contenedor.innerHTML = CATALOGO_SERVICIOS.map((srv) => {
+        const chipsHtml = RANGOS_HORAS.map((h) => {
+          const inputId = `srv_${srv.id}_h${h}`;
+          const checkedAttr = h === 1 ? "checked" : "";
+          return `
             <div>
-              <div class="servicio-nombre">${srv.nombre}</div>
-              <div class="servicio-desc">${srv.descripcion}</div>
+              <input
+                type="radio"
+                id="${inputId}"
+                name="horas_${srv.id}"
+                value="${h}"
+                class="hora-chip-input"
+                ${checkedAttr}
+                onchange="actualizarEstimadoServicio('${srv.id}', ${srv.precio})"
+              />
+              <label for="${inputId}" class="hora-chip-btn">${h}h</label>
             </div>
-            <div class="servicio-precio">S/ ${srv.precio}/h</div>
-          </div>
-          <div class="servicio-controles">
-            <div class="horas-selector">
-              <label for="horas_${srv.id}">Horas:</label>
-              <input type="number" id="horas_${srv.id}" class="horas-input" min="1" max="24" value="1" />
+          `;
+        }).join("");
+
+        return `
+          <article class="servicio-item">
+            <div class="servicio-info">
+              <div>
+                <div class="servicio-nombre">${srv.nombre}</div>
+                <div class="servicio-desc">${srv.descripcion}</div>
+              </div>
+              <div class="servicio-precio">S/ ${srv.precio}/h</div>
             </div>
-            <button type="button" class="btn-agregar" onclick="agregarAlCarrito('${srv.id}')">
-              + Agregar
-            </button>
-          </div>
-        </article>
-      `).join("");
+
+            <div>
+              <span class="rango-horas-label">Selecciona rango de horas (máx. 5h):</span>
+              <div class="rango-horas-grid" role="group" aria-label="Horas para ${srv.nombre}">
+                ${chipsHtml}
+              </div>
+            </div>
+
+            <div class="servicio-pie">
+              <div class="subtotal-estimado">
+                Selección: <strong id="estimado_${srv.id}">S/ ${srv.precio.toFixed(2)}</strong>
+              </div>
+              <button type="button" class="btn-agregar" onclick="agregarAlCarrito('${srv.id}')">
+                + Agregar al carrito
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    // Agregar servicio seleccionado al carrito
+    // Agregar o actualizar servicio en el carrito (respetando máximo 5h por servicio)
     function agregarAlCarrito(servicioId) {
       const servicio = CATALOGO_SERVICIOS.find((s) => s.id === servicioId);
       if (!servicio) return;
 
-      const inputHoras = document.getElementById(`horas_${servicioId}`);
-      let horas = parseInt(inputHoras.value, 10);
-      if (isNaN(horas) || horas < 1) {
-        horas = 1;
-        inputHoras.value = 1;
-      }
-
+      const horasElegidas = obtenerHorasSeleccionadasServicio(servicioId);
       const existente = carrito.find((item) => item.id === servicioId);
+
       if (existente) {
-        existente.horas += horas;
+        existente.horas = Math.min(existente.horas + horasElegidas, MAX_HORAS_POR_SERVICIO);
         existente.subtotal = existente.horas * existente.precioHora;
       } else {
         carrito.push({
           id: servicio.id,
           nombre: servicio.nombre,
           precioHora: servicio.precio,
-          horas: horas,
-          subtotal: horas * servicio.precio
+          horas: horasElegidas,
+          subtotal: horasElegidas * servicio.precio
         });
       }
 
@@ -824,20 +928,20 @@
     // Actualizar visualización del carrito y los totales en soles
     function renderizarCarrito() {
       const contenedor = document.getElementById("contenedorCarrito");
-      const contador = document.getElementById("contadorItems");
+      const contador = document.getElementById("contadorHorasCarrito");
 
-      const totalItems = carrito.reduce((acc, it) => acc + it.horas, 0);
-      contador.textContent = `${totalItems} ${totalItems === 1 ? "hora" : "horas"}`;
+      const totalHoras = carrito.reduce((acc, it) => acc + it.horas, 0);
+      contador.textContent = `${totalHoras} ${totalHoras === 1 ? "hora" : "horas"}`;
 
       if (carrito.length === 0) {
-        contenedor.innerHTML = `<p class="carrito-vacio">Aún no agregas servicios. Elige las horas arriba y toca "Agregar".</p>`;
+        contenedor.innerHTML = `<p class="carrito-vacio">Aún no agregas servicios. Toca un rango de horas (1h a 5h) y presiona "Agregar".</p>`;
       } else {
         contenedor.innerHTML = carrito.map((item) => `
           <div class="carrito-linea">
             <div>
               <strong>${item.nombre}</strong><br />
               <span style="color: var(--texto-secundario); font-size: 0.84rem;">
-                S/ ${item.precioHora} x ${item.horas} ${item.horas === 1 ? "hora" : "horas"}
+                Rango: ${item.horas} ${item.horas === 1 ? "hora" : "horas"} · S/ ${item.precioHora}/h
               </span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -868,26 +972,33 @@
       };
     }
 
-    // Ajustar etiqueta o placeholder según sea Virtual o Presencial
+    // Ajustar etiqueta, placeholder y ayuda según modalidad virtual o presencial
     function actualizarCamposModalidad() {
       const mod = obtenerModalidadSeleccionada();
+      const etiquetaDir = document.getElementById("etiquetaDireccion");
       const inputDir = document.getElementById("direccion");
+      const ayudaDir = document.getElementById("ayudaDireccion");
+
       if (mod.valor === "virtual") {
+        etiquetaDir.textContent = "Plataforma virtual o preferencia de horario *";
         inputDir.placeholder = "Ej. Sala virtual Discord / Google Meet";
+        ayudaDir.textContent = "Sin costo adicional por modalidad virtual.";
       } else {
-        inputDir.placeholder = `Ej. Dirección exacta o referencia en ${mod.distrito}`;
+        etiquetaDir.textContent = `Dirección o referencia en ${mod.distrito} *`;
+        inputDir.placeholder = `Ej. Calle o referencia exacta en ${mod.distrito}`;
+        ayudaDir.textContent = `Tarifa de modalidad presencial en ${mod.distrito}: + S/ ${mod.costo.toFixed(2)}.`;
       }
       recalcularTotales();
     }
 
-    // Recalcular subtotal, costo de modalidad y total general en soles
+    // Recalcular total de horas, subtotal, costo de modalidad y total general en soles
     function recalcularTotales() {
       const subtotalServicios = carrito.reduce((sum, item) => sum + item.subtotal, 0);
       const totalHoras = carrito.reduce((sum, item) => sum + item.horas, 0);
       const mod = obtenerModalidadSeleccionada();
       const total = subtotalServicios + mod.costo;
 
-      document.getElementById("resumenHoras").textContent = totalHoras;
+      document.getElementById("resumenHoras").textContent = `${totalHoras} ${totalHoras === 1 ? "hora" : "horas"}`;
       document.getElementById("subtotalTexto").textContent = `S/ ${subtotalServicios.toFixed(2)}`;
       document.getElementById("resumenModalidad").textContent =
         mod.valor === "virtual" ? "Virtual" : `Presencial - ${mod.distrito}`;
@@ -901,7 +1012,6 @@
     function validarFormulario() {
       let esValido = true;
 
-      // 1. Carrito no vacío
       const errCarrito = document.getElementById("errorCarrito");
       if (carrito.length === 0) {
         errCarrito.classList.add("visible");
@@ -910,7 +1020,6 @@
         errCarrito.classList.remove("visible");
       }
 
-      // 2. Nombre (mínimo 3 caracteres)
       const nombre = document.getElementById("nombre").value.trim();
       const errNombre = document.getElementById("errNombre");
       if (nombre.length < 3) {
@@ -920,7 +1029,6 @@
         errNombre.classList.remove("visible");
       }
 
-      // 3. Celular peruano: exactamente 9 dígitos y empieza con 9
       const celular = document.getElementById("celular").value.trim();
       const errCelular = document.getElementById("errCelular");
       if (!/^9\d{8}$/.test(celular)) {
@@ -930,7 +1038,6 @@
         errCelular.classList.remove("visible");
       }
 
-      // 4. Dirección / referencia (mínimo 5 caracteres)
       const direccion = document.getElementById("direccion").value.trim();
       const errDireccion = document.getElementById("errDireccion");
       if (direccion.length < 5) {
@@ -940,7 +1047,6 @@
         errDireccion.classList.remove("visible");
       }
 
-      // 5. Fecha de entrega: obligatoria y no anterior a hoy
       const fechaEntrega = document.getElementById("fechaEntrega").value;
       const errFecha = document.getElementById("errFecha");
       const hoy = obtenerFechaHoyISO();
@@ -995,11 +1101,9 @@
       pedidos.push(nuevoPedido);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidos));
 
-      // Construir mensaje formateado para WhatsApp
       const detalleLineas = nuevoPedido.items
         .map((it) => `• ${it.nombre} (${it.horas}h) = S/ ${it.subtotal.toFixed(2)}`)
-        .join("
-");
+        .join("\n");
 
       const mensajeWhatsApp = [
         `*Nuevo Pedido Roll-In-Time* (${nuevoPedido.id})`,
@@ -1008,20 +1112,18 @@
         `• Modalidad: ${mod.tipo}${mod.valor !== "virtual" ? " - " + mod.distrito : ""}`,
         `• Dirección/Ref.: ${direccion}`,
         `• Fecha: ${fechaEntrega}`,
-        `*Detalle del pedido:*`,
+        `*Detalle del pedido (${totalHoras}h total):*`,
         detalleLineas,
         `• Costo modalidad: S/ ${mod.costo.toFixed(2)}`,
         `*Total a pagar: S/ ${total.toFixed(2)}*`
-      ].join("
-");
+      ].join("\n");
 
       const urlWhatsApp = `https://wa.me/${WHATSAPP_NEGOCIO}?text=${encodeURIComponent(mensajeWhatsApp)}`;
 
       const alerta = document.getElementById("mensajeConfirmacion");
-      alerta.textContent = `Pedido ${nuevoPedido.id} guardado correctamente. Abriendo WhatsApp...`;
+      alerta.textContent = `Pedido ${nuevoPedido.id} guardado (${totalHoras}h · S/ ${total.toFixed(2)}). Abriendo WhatsApp...`;
       alerta.style.display = "block";
 
-      // Actualizar panel si estuviera abierto y limpiar carrito
       renderizarPanelAdmin();
       carrito = [];
       renderizarCarrito();
@@ -1145,7 +1247,6 @@
         return valores.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",");
       });
 
-      // BOM UTF-8 para que Excel abra tildes y caracteres en español correctamente
       const contenidoCSV = "\uFEFF" + [encabezados.join(","), ...filas].join("\n");
       const blob = new Blob([contenidoCSV], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -1164,14 +1265,13 @@
       inicializarDatosEjemplo();
       renderizarCatalogo();
       renderizarCarrito();
+      actualizarCamposModalidad();
 
-      // Fijar fecha mínima en el selector como hoy
       const hoy = obtenerFechaHoyISO();
       const inputFecha = document.getElementById("fechaEntrega");
       inputFecha.min = hoy;
       inputFecha.value = hoy;
 
-      // Permitir solo dígitos en el campo de celular
       const inputCelular = document.getElementById("celular");
       inputCelular.addEventListener("input", () => {
         inputCelular.value = inputCelular.value.replace(/\D/g, "").slice(0, 9);
