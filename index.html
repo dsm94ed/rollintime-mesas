@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roll-In-Time | Pedidos de Mesa y Rol</title>
+  <title>Roll-In-Time · Pedidos y Reservas</title>
   <style>
-    /* =====================================================================
-       PALETA DE COLORES Y VARIABLES (Blanco hueso, Rojo carmesí y Dorado)
-       ===================================================================== */
+    /* ==========================================================================
+       ESTILOS GENERALES — TEMA CLARO (BLANCO HUESO, ROJO CARMESÍ Y DORADO)
+       Diseño Mobile-First con botones grandes y lectura cómoda en celular
+       ========================================================================== */
     :root {
-      --bg-hueso: #FAF7F2;
-      --card-blanco: #FFFFFF;
-      --carmesi: #9B1B30;
-      --carmesi-oscuro: #751223;
-      --carmesi-suave: #FDF2F4;
-      --dorado: #C8963E;
-      --dorado-claro: #FBF6EC;
-      --texto-principal: #231F20;
-      --texto-secundario: #5C5552;
-      --borde: #E6DFD5;
-      --exito: #1E7E48;
-      --error: #C62828;
-      --sombra: 0 4px 14px rgba(35, 31, 32, 0.07);
-      --radio: 14px;
+      --blanco-hueso: #FAF7F2;
+      --blanco-tarjeta: #FFFFFF;
+      --crema-suave: #F3ECE1;
+      --rojo-carmesi: #9B1B30;
+      --rojo-oscuro: #781223;
+      --rojo-suave: #FBECEF;
+      --dorado: #C59B27;
+      --dorado-suave: #FAF2DA;
+      --texto-principal: #231D1A;
+      --texto-secundario: #635852;
+      --borde: #E2D8C8;
+      --verde-ok: #1E6B43;
+      --verde-fondo: #E8F5EE;
     }
 
     * {
@@ -32,184 +32,179 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-hueso);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, sans-serif;
+      background-color: var(--blanco-hueso);
       color: var(--texto-principal);
-      line-height: 1.5;
-      padding-bottom: 40px;
+      line-height: 1.45;
+      padding-bottom: 36px;
     }
 
-    /* =====================================================================
-       ENCABEZADO Y NAVEGACIÓN DE PESTAÑAS
-       ===================================================================== */
+    /* Encabezado principal */
     header {
-      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-oscuro) 100%);
+      background: linear-gradient(135deg, var(--rojo-carmesi), var(--rojo-oscuro));
       color: #FFFFFF;
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: center;
       border-bottom: 4px solid var(--dorado);
-      box-shadow: var(--sombra);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
     }
 
     header h1 {
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 1.55rem;
       letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
 
     header p {
-      font-size: 0.92rem;
-      color: #F8E9D2;
+      font-size: 0.9rem;
+      color: #FCEFD5;
     }
 
-    .nav-tabs {
-      display: flex;
+    /* Barra de navegación por pestañas grandes */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      max-width: 680px;
-      margin: 16px auto 0;
+      max-width: 560px;
+      margin: 14px auto 0;
       padding: 0 14px;
     }
 
     .tab-btn {
-      flex: 1;
       padding: 13px 10px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      border: 2px solid var(--carmesi);
-      border-radius: var(--radio);
-      background-color: var(--card-blanco);
-      color: var(--carmesi);
+      border: 2px solid var(--borde);
+      border-radius: 12px;
+      background-color: var(--blanco-tarjeta);
+      color: var(--texto-principal);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .tab-btn.active {
-      background-color: var(--carmesi);
+      background-color: var(--rojo-carmesi);
       color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(155, 27, 48, 0.25);
+      border-color: var(--rojo-carmesi);
+      box-shadow: 0 3px 8px rgba(155, 27, 48, 0.25);
     }
 
-    /* =====================================================================
-       CONTENEDOR PRINCIPAL Y TARJETAS
-       ===================================================================== */
-    main {
-      max-width: 680px;
-      margin: 16px auto;
+    /* Contenedor central */
+    .container {
+      max-width: 560px;
+      margin: 14px auto 0;
       padding: 0 14px;
     }
 
-    .seccion-oculta {
-      display: none !important;
-    }
-
     .card {
-      background-color: var(--card-blanco);
+      background-color: var(--blanco-tarjeta);
       border: 1px solid var(--borde);
-      border-radius: var(--radio);
-      padding: 18px 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--sombra);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(35, 29, 26, 0.05);
     }
 
     .card-title {
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 1.15rem;
-      color: var(--carmesi);
-      margin-bottom: 12px;
+      color: var(--rojo-carmesi);
+      border-bottom: 2px solid var(--dorado-suave);
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--dorado-claro);
+      margin-bottom: 12px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
     }
 
     .badge-dorado {
-      background-color: var(--dorado-claro);
-      color: #8A6218;
+      background-color: var(--dorado-suave);
+      color: #7C5C08;
       border: 1px solid var(--dorado);
-      font-size: 0.78rem;
+      font-family: sans-serif;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 20px;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
-    /* =====================================================================
-       CATÁLOGO DE SERVICIOS (5 OPCIONES)
-       ===================================================================== */
-    .catalogo-lista {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    /* Catálogo de servicios */
     .servicio-item {
-      border: 1.5px solid var(--borde);
+      border: 1px solid var(--borde);
+      background-color: var(--blanco-hueso);
       border-radius: 12px;
-      padding: 13px;
-      background-color: #FFFEFC;
+      padding: 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .servicio-info {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
     }
 
     .servicio-nombre {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--texto-principal);
     }
 
     .servicio-desc {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--texto-secundario);
       margin-top: 2px;
     }
 
     .servicio-precio {
       font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--carmesi);
+      font-size: 1rem;
+      color: var(--rojo-carmesi);
       white-space: nowrap;
-      background: var(--carmesi-suave);
-      padding: 4px 10px;
+      background-color: var(--dorado-suave);
+      padding: 4px 9px;
       border-radius: 8px;
+      border: 1px solid var(--dorado);
     }
 
     .servicio-controles {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-top: 8px;
+      gap: 8px;
+      padding-top: 6px;
       border-top: 1px dashed var(--borde);
     }
 
-    .horas-grupo {
+    .horas-selector {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.9rem;
+    }
+
+    .horas-selector label {
+      font-size: 0.84rem;
       font-weight: 600;
+      color: var(--texto-secundario);
     }
 
     .horas-input {
-      width: 64px;
+      width: 68px;
       padding: 8px;
       font-size: 1rem;
       font-weight: 700;
       text-align: center;
       border: 1.5px solid var(--borde);
       border-radius: 8px;
-      background: var(--bg-hueso);
+      background-color: #FFFFFF;
     }
 
     .btn-agregar {
-      background-color: var(--dorado);
+      background-color: var(--rojo-carmesi);
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
@@ -218,143 +213,81 @@
       font-weight: 700;
       cursor: pointer;
       min-height: 44px;
-      transition: background 0.2s;
     }
 
     .btn-agregar:active {
-      background-color: #A87B2D;
+      background-color: var(--rojo-oscuro);
+      transform: scale(0.99);
     }
 
-    /* =====================================================================
-       CARRITO DE PEDIDO
-       ===================================================================== */
+    /* Carrito */
     .carrito-vacio {
       text-align: center;
       color: var(--texto-secundario);
-      font-size: 0.92rem;
-      padding: 14px 8px;
-      background: var(--bg-hueso);
+      font-size: 0.9rem;
+      padding: 14px 6px;
+      background-color: var(--blanco-hueso);
       border-radius: 10px;
     }
 
-    .carrito-item {
+    .carrito-linea {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 10px 0;
+      gap: 8px;
+      padding: 9px 0;
       border-bottom: 1px solid var(--borde);
-    }
-
-    .carrito-item:last-child {
-      border-bottom: none;
-    }
-
-    .carrito-detalle {
       font-size: 0.92rem;
     }
 
-    .carrito-detalle strong {
-      display: block;
-      color: var(--texto-principal);
-    }
-
-    .carrito-detalle span {
-      color: var(--texto-secundario);
-      font-size: 0.84rem;
-    }
-
-    .carrito-acciones {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .carrito-subtotal {
-      font-weight: 700;
-      color: var(--carmesi);
-      font-size: 0.96rem;
+    .carrito-linea:last-child {
+      border-bottom: none;
     }
 
     .btn-quitar {
-      background: #FDECEA;
-      color: var(--error);
-      border: 1px solid #F5C2C0;
+      background-color: var(--rojo-suave);
+      color: var(--rojo-carmesi);
+      border: 1px solid #E5B8C0;
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       min-height: 36px;
     }
 
-    /* =====================================================================
-       FORMULARIO DE DATOS Y MODALIDAD
-       ===================================================================== */
-    .form-grupo {
-      margin-bottom: 14px;
+    /* Formulario */
+    .form-group {
+      margin-bottom: 12px;
     }
 
-    label {
+    .form-group label {
       display: block;
       font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
       color: var(--texto-principal);
     }
 
-    input[type="text"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="password"],
-    select {
+    .form-control {
       width: 100%;
       padding: 12px;
       font-size: 1rem;
       border: 1.5px solid var(--borde);
       border-radius: 10px;
-      background-color: #FFFFFF;
+      background-color: var(--blanco-hueso);
       color: var(--texto-principal);
       min-height: 46px;
     }
 
-    input:focus,
-    select:focus {
+    .form-control:focus {
       outline: none;
-      border-color: var(--carmesi);
-      box-shadow: 0 0 0 3px rgba(155, 27, 48, 0.12);
-    }
-
-    .modalidad-opciones {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .radio-card {
-      border: 1.5px solid var(--borde);
-      border-radius: 10px;
-      padding: 12px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.92rem;
-      background: var(--bg-hueso);
-      transition: all 0.2s;
-    }
-
-    .radio-card.selected {
-      border-color: var(--carmesi);
-      background: var(--carmesi-suave);
-      color: var(--carmesi);
-    }
-
-    .radio-card input {
-      display: none;
+      border-color: var(--dorado);
+      background-color: #FFFFFF;
     }
 
     .error-msg {
-      color: var(--error);
+      color: var(--rojo-carmesi);
       font-size: 0.82rem;
       font-weight: 600;
       margin-top: 4px;
@@ -365,98 +298,82 @@
       display: block;
     }
 
-    /* =====================================================================
-       RESUMEN DE TOTALES Y BOTÓN WHATSAPP
-       ===================================================================== */
-    .resumen-totales {
-      background-color: var(--dorado-claro);
+    /* Resumen de totales */
+    .totales-box {
+      background-color: var(--crema-suave);
       border: 1.5px solid var(--dorado);
       border-radius: 12px;
-      padding: 14px;
-      margin: 16px 0;
+      padding: 12px;
+      margin: 14px 0;
     }
 
-    .fila-total {
+    .total-fila {
       display: flex;
       justify-content: space-between;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 6px;
-      color: var(--texto-secundario);
     }
 
-    .fila-total.gran-total {
-      font-size: 1.25rem;
+    .total-final {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
       font-weight: 800;
-      color: var(--carmesi);
-      border-top: 1px solid var(--dorado);
+      color: var(--rojo-carmesi);
+      border-top: 1.5px solid var(--dorado);
       padding-top: 8px;
       margin-top: 6px;
-      margin-bottom: 0;
     }
 
+    /* Botones principales grandes */
     .btn-whatsapp {
       width: 100%;
-      background-color: var(--carmesi);
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      background-color: #1F8E4B;
       color: #FFFFFF;
       border: none;
       border-radius: 12px;
-      padding: 16px;
-      font-size: 1.08rem;
-      font-weight: 800;
       cursor: pointer;
       min-height: 54px;
-      box-shadow: 0 4px 12px rgba(155, 27, 48, 0.28);
-      transition: background 0.2s;
+      box-shadow: 0 4px 10px rgba(31, 142, 75, 0.25);
     }
 
     .btn-whatsapp:active {
-      background-color: var(--carmesi-oscuro);
-    }
-
-    .alerta-estado {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .alerta-estado.ok {
-      display: block;
-      background-color: #E8F5E9;
-      color: var(--exito);
-      border: 1px solid #A5D6A7;
-    }
-
-    .alerta-estado.err {
-      display: block;
-      background-color: #FDECEA;
-      color: var(--error);
-      border: 1px solid #F5C2C0;
-    }
-
-    /* =====================================================================
-       PANEL DE LA EMPRENDEDORA (ACCESO Y TABLA)
-       ===================================================================== */
-    .login-box {
-      max-width: 400px;
-      margin: 10px auto;
-      text-align: center;
+      background-color: #176F3A;
     }
 
     .btn-secundario {
       width: 100%;
-      background-color: var(--carmesi);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
       padding: 13px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
+      background-color: var(--dorado-suave);
+      color: #6B4E04;
+      border: 1.5px solid var(--dorado);
+      border-radius: 12px;
       cursor: pointer;
       min-height: 48px;
       margin-top: 8px;
+    }
+
+    .alerta-ok {
+      background-color: var(--verde-fondo);
+      color: var(--verde-ok);
+      border: 1px solid #B7DEC8;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+    }
+
+    /* Panel de la emprendedora */
+    .hidden {
+      display: none !important;
     }
 
     .kpi-grid {
@@ -466,10 +383,10 @@
       margin-bottom: 14px;
     }
 
-    .kpi-box {
-      background: var(--dorado-claro);
+    .kpi-card {
+      background-color: var(--crema-suave);
       border: 1px solid var(--dorado);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
       text-align: center;
     }
@@ -483,336 +400,298 @@
     .kpi-valor {
       font-size: 1.3rem;
       font-weight: 800;
-      color: var(--carmesi);
-      margin-top: 2px;
+      color: var(--rojo-carmesi);
+      margin-top: 4px;
     }
 
-    .panel-acciones {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-csv {
-      flex: 1;
-      background-color: var(--dorado);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 46px;
-    }
-
-    .btn-cerrar-sesion {
-      background-color: #EFEAE2;
-      color: var(--texto-principal);
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 46px;
-    }
-
-    .tabla-scroll {
-      width: 100%;
+    .tabla-wrapper {
       overflow-x: auto;
       border: 1px solid var(--borde);
       border-radius: 10px;
+      margin-top: 10px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
-      min-width: 580px;
+      font-size: 0.84rem;
+      min-width: 500px;
     }
 
     th {
-      background-color: var(--carmesi);
+      background-color: var(--rojo-carmesi);
       color: #FFFFFF;
       text-align: left;
-      padding: 10px 8px;
-      font-weight: 700;
+      padding: 9px 8px;
     }
 
     td {
-      padding: 10px 8px;
+      padding: 9px 8px;
       border-bottom: 1px solid var(--borde);
       vertical-align: top;
     }
 
     tr:nth-child(even) td {
-      background-color: #FCF9F4;
+      background-color: var(--blanco-hueso);
+    }
+
+    .nota-demo {
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+      background-color: var(--blanco-hueso);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ENCABEZADO -->
+  <!-- ENCABEZADO DE MARCA -->
   <header>
-    <h1>🎲 Roll-In-Time</h1>
-    <p>Mesas de rol y experiencias de fantasía a tu medida</p>
+    <h1>Roll-In-Time</h1>
+    <p>Tu aventura de rol en mesa o virtual, lista en minutos</p>
   </header>
 
-  <!-- PESTAÑAS DE NAVEGACIÓN -->
-  <nav class="nav-tabs" aria-label="Navegación principal">
-    <button type="button" id="btn-tab-pedido" class="tab-btn active" onclick="cambiarVista('pedido')">
-      🛒 Hacer Pedido
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <nav class="tabs" aria-label="Secciones principales">
+    <button type="button" id="tabCliente" class="tab-btn active" onclick="cambiarVista('cliente')">
+      Hacer Pedido
     </button>
-    <button type="button" id="btn-tab-admin" class="tab-btn" onclick="cambiarVista('admin')">
-      🔐 Panel Emprendedora
+    <button type="button" id="tabAdmin" class="tab-btn" onclick="cambiarVista('admin')">
+      Panel Emprendedora
     </button>
   </nav>
 
-  <main>
-    <!-- ===================================================================
-         VISTA 1: CATÁLOGO, CARRITO Y FORMULARIO DE PEDIDO
-         =================================================================== -->
-    <section id="vista-pedido">
+  <!-- ========================================================================
+       VISTA 1: CATÁLOGO, CARRITO Y FORMULARIO PARA CLIENTAS / DUEÑO EN CELULAR
+       ======================================================================== -->
+  <main id="vistaCliente" class="container">
 
-      <!-- 1. CATÁLOGO DE 5 SERVICIOS -->
-      <div class="card">
-        <h2 class="card-title">
-          1. Elige tu experiencia
-          <span class="badge-dorado">Tarifa por hora</span>
-        </h2>
-        <div id="catalogo-contenedor" class="catalogo-lista"></div>
+    <!-- 1. Catálogo de 5 servicios -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Elige tu experiencia</span>
+        <span class="badge-dorado">Tarifa por hora</span>
       </div>
-
-      <!-- 2. CARRITO DE COMPRA -->
-      <div class="card">
-        <h2 class="card-title">
-          2. Tu carrito
-          <span id="contador-items" class="badge-dorado">0 ítems</span>
-        </h2>
-        <div id="carrito-contenedor">
-          <p class="carrito-vacio">Aún no agregas servicios. Elige uno arriba y toca "Agregar".</p>
-        </div>
-        <p id="err-carrito" class="error-msg">Agrega al menos un servicio al carrito antes de enviar.</p>
-      </div>
-
-      <!-- 3. DATOS DEL CLIENTE Y MODALIDAD -->
-      <div class="card">
-        <h2 class="card-title">3. Tus datos y entrega</h2>
-
-        <form id="form-pedido" novalidate>
-          <!-- Nombre -->
-          <div class="form-grupo">
-            <label for="inp-nombre">Nombre completo *</label>
-            <input type="text" id="inp-nombre" placeholder="Ej. Camila Rojas" required />
-            <p id="err-nombre" class="error-msg">Escribe tu nombre y apellido (mínimo 3 letras).</p>
-          </div>
-
-          <!-- Celular (9 dígitos, empieza en 9) -->
-          <div class="form-grupo">
-            <label for="inp-celular">Celular (WhatsApp) *</label>
-            <input type="tel" id="inp-celular" inputmode="numeric" maxlength="9" placeholder="Ej. 987654321" required />
-            <p id="err-celular" class="error-msg">Ingresa un celular peruano válido de 9 dígitos que empiece en 9.</p>
-          </div>
-
-          <!-- Modalidad: Virtual (S/ 0) o Presencial -->
-          <div class="form-grupo">
-            <label>Modalidad de la partida *</label>
-            <div class="modalidad-opciones">
-              <label class="radio-card selected" id="lbl-virtual" onclick="seleccionarModalidad('virtual')">
-                <input type="radio" name="modalidad" value="virtual" checked />
-                💻 Virtual (S/ 0)
-              </label>
-              <label class="radio-card" id="lbl-presencial" onclick="seleccionarModalidad('presencial')">
-                <input type="radio" name="modalidad" value="presencial" />
-                🏠 Presencial (Lima)
-              </label>
-            </div>
-          </div>
-
-          <!-- Distrito (tarifa según modalidad) -->
-          <div class="form-grupo">
-            <label for="inp-distrito">Distrito *</label>
-            <select id="inp-distrito" onchange="actualizarTotales()">
-              <option value="Surco">Surco (Presencial: +S/ 10)</option>
-              <option value="Lince">Lince (Presencial: +S/ 7)</option>
-              <option value="Pueblo Libre">Pueblo Libre (Presencial: +S/ 8)</option>
-              <option value="San Miguel">San Miguel (Presencial: +S/ 10)</option>
-            </select>
-            <p id="err-distrito" class="error-msg">Selecciona un distrito válido.</p>
-          </div>
-
-          <!-- Dirección -->
-          <div class="form-grupo">
-            <label for="inp-direccion" id="lbl-direccion">Referencia o plataforma (Discord / Zoom) *</label>
-            <input type="text" id="inp-direccion" placeholder="Ej. Discord o Jr. Los Pinos 240, Surco" required />
-            <p id="err-direccion" class="error-msg">Ingresa una dirección o referencia para coordinar.</p>
-          </div>
-
-          <!-- Fecha de entrega (no anterior a hoy) -->
-          <div class="form-grupo">
-            <label for="inp-fecha">Fecha de la sesión / entrega *</label>
-            <input type="date" id="inp-fecha" required />
-            <p id="err-fecha" class="error-msg">Elige una fecha válida (hoy o en adelante).</p>
-          </div>
-
-          <!-- Resumen de totales en soles -->
-          <div class="resumen-totales">
-            <div class="fila-total">
-              <span>Subtotal servicios:</span>
-              <strong id="txt-subtotal">S/ 0.00</strong>
-            </div>
-            <div class="fila-total">
-              <span id="txt-detalle-movilidad">Modalidad Virtual:</span>
-              <strong id="txt-movilidad">S/ 0.00</strong>
-            </div>
-            <div class="fila-total gran-total">
-              <span>Total a pagar:</span>
-              <span id="txt-total">S/ 0.00</span>
-            </div>
-          </div>
-
-          <!-- Botón principal WhatsApp -->
-          <button type="submit" class="btn-whatsapp">
-            📲 Enviar pedido por WhatsApp
-          </button>
-
-          <div id="alerta-pedido" class="alerta-estado" role="status"></div>
-        </form>
-      </div>
+      <div id="listaServicios"></div>
     </section>
 
-    <!-- ===================================================================
-         VISTA 2: PANEL DE LA EMPRENDEDORA CON CLAVE DE DEMOSTRACIÓN
-         =================================================================== -->
-    <section id="vista-admin" class="seccion-oculta">
-      <!-- Pantalla de acceso -->
-      <div id="admin-login" class="card login-box">
-        <h2 class="card-title" style="justify-content:center;">🔐 Acceso Emprendedora</h2>
-        <p style="font-size:0.9rem; color:var(--texto-secundario); margin-bottom:12px;">
-          Ingresa tu clave para ver tus pedidos guardados y descargar el reporte en CSV.
-        </p>
-        <div class="form-grupo">
-          <input type="password" id="inp-clave" placeholder="Clave de acceso" />
-          <p id="err-clave" class="error-msg">Clave incorrecta. Inténtalo de nuevo.</p>
+    <!-- 2. Carrito de reserva -->
+    <section class="card">
+      <div class="card-title">
+        <span>2. Tu carrito</span>
+        <span id="contadorItems" class="badge-dorado">0 items</span>
+      </div>
+      <div id="contenedorCarrito">
+        <p class="carrito-vacio">Aún no agregas servicios. Elige las horas arriba y toca "Agregar".</p>
+      </div>
+      <div id="errorCarrito" class="error-msg">Agrega al menos un servicio al carrito antes de enviar.</div>
+    </section>
+
+    <!-- 3. Datos de reserva y modalidad -->
+    <section class="card">
+      <div class="card-title">
+        <span>3. Datos de tu reserva</span>
+      </div>
+
+      <form id="formPedido" novalidate>
+        <div class="form-group">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" class="form-control" placeholder="Ej. Camila Rojas" />
+          <div id="errNombre" class="error-msg">Ingresa un nombre válido (mínimo 3 letras).</div>
         </div>
-        <button type="button" class="btn-secundario" onclick="verificarClave()">
-          Entrar al panel
+
+        <div class="form-group">
+          <label for="celular">Celular (9 dígitos, empieza con 9) *</label>
+          <input type="tel" id="celular" class="form-control" maxlength="9" inputmode="numeric" placeholder="Ej. 987654321" />
+          <div id="errCelular" class="error-msg">Ingresa un celular peruano válido de 9 dígitos que empiece en 9.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="modalidad">Modalidad y distrito *</label>
+          <select id="modalidad" class="form-control" onchange="actualizarCamposModalidad()">
+            <option value="virtual" data-distrito="Virtual" data-costo="0">
+              Virtual — Sin costo adicional (S/ 0)
+            </option>
+            <option value="surco" data-distrito="Surco" data-costo="10">
+              Presencial: Surco (+ S/ 10)
+            </option>
+            <option value="lince" data-distrito="Lince" data-costo="7">
+              Presencial: Lince (+ S/ 7)
+            </option>
+            <option value="pueblo_libre" data-distrito="Pueblo Libre" data-costo="8">
+              Presencial: Pueblo Libre (+ S/ 8)
+            </option>
+            <option value="san_miguel" data-distrito="San Miguel" data-costo="10">
+              Presencial: San Miguel (+ S/ 10)
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group" id="grupoDireccion">
+          <label for="direccion">Dirección o referencia de mesa *</label>
+          <input type="text" id="direccion" class="form-control" placeholder="Ej. Av. Caminos del Inca 450 / Sala virtual Discord" />
+          <div id="errDireccion" class="error-msg">Ingresa una dirección o referencia válida para coordinar.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="fechaEntrega">Fecha de la sesión / entrega *</label>
+          <input type="date" id="fechaEntrega" class="form-control" />
+          <div id="errFecha" class="error-msg">Selecciona una fecha válida (desde hoy en adelante).</div>
+        </div>
+
+        <!-- Totales en soles -->
+        <div class="totales-box">
+          <div class="total-fila">
+            <span>Subtotal servicios (<span id="resumenHoras">0</span> h):</span>
+            <strong id="subtotalTexto">S/ 0.00</strong>
+          </div>
+          <div class="total-fila">
+            <span>Costo modalidad (<span id="resumenModalidad">Virtual</span>):</span>
+            <strong id="costoModalidadTexto">S/ 0.00</strong>
+          </div>
+          <div class="total-final">
+            <span>Total a pagar:</span>
+            <span id="totalTexto">S/ 0.00</span>
+          </div>
+        </div>
+
+        <!-- 4. Botón principal de WhatsApp -->
+        <button type="button" class="btn-whatsapp" onclick="procesarPedidoWhatsApp()">
+          Enviar pedido por WhatsApp
+        </button>
+
+        <div id="mensajeConfirmacion" class="alerta-ok"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       VISTA 2: PANEL DE LA EMPRENDEDORA (PROTEGIDO CON CLAVE DEMO)
+       ======================================================================== -->
+  <section id="vistaAdmin" class="container hidden">
+
+    <!-- Pantalla de ingreso con clave -->
+    <div id="adminLoginCard" class="card">
+      <div class="card-title">
+        <span>Acceso Emprendedora</span>
+        <span class="badge-dorado">Uso interno</span>
+      </div>
+      <div class="form-group">
+        <label for="claveAdmin">Ingresa tu clave de acceso</label>
+        <input type="password" id="claveAdmin" class="form-control" placeholder="Escribe la clave..." />
+        <div id="errClave" class="error-msg">Clave incorrecta. Inténtalo de nuevo.</div>
+      </div>
+      <button type="button" class="btn-agregar" style="width: 100%;" onclick="ingresarPanel()">
+        Entrar al panel
+      </button>
+      <p class="nota-demo">
+        Clave de demostración: <strong>rollintime26</strong>. (Nota: este acceso es solo visual en el navegador y no representa seguridad real).
+      </p>
+    </div>
+
+    <!-- Contenido del panel una vez desbloqueado -->
+    <div id="adminContenido" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Resumen de Ventas</span>
+          <button type="button" class="btn-quitar" onclick="cerrarSesionAdmin()">Cerrar panel</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Pedidos registrados</div>
+            <div id="kpiPedidos" class="kpi-valor">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total vendido</div>
+            <div id="kpiTotalVendido" class="kpi-valor">S/ 0.00</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secundario" onclick="exportarCSV()">
+          Exportar pedidos a CSV (Excel)
         </button>
       </div>
 
-      <!-- Contenido del panel desbloqueado -->
-      <div id="admin-contenido" class="card seccion-oculta">
-        <h2 class="card-title">
-          📊 Registro de Pedidos
-          <span class="badge-dorado">Roll-In-Time</span>
-        </h2>
-
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <div class="kpi-label">PEDIDOS REGISTRADOS</div>
-            <div class="kpi-valor" id="kpi-cantidad">0</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">TOTAL VENDIDO</div>
-            <div class="kpi-valor" id="kpi-vendido">S/ 0.00</div>
-          </div>
+      <div class="card">
+        <div class="card-title">
+          <span>Historial de Pedidos</span>
+          <span class="badge-dorado">Guardado local</span>
         </div>
-
-        <div class="panel-acciones">
-          <button type="button" class="btn-csv" onclick="exportarCSV()">
-            📥 Exportar CSV
-          </button>
-          <button type="button" class="btn-cerrar-sesion" onclick="cerrarPanel()">
-            Salir
-          </button>
-        </div>
-
-        <div class="tabla-scroll">
+        <div class="tabla-wrapper">
           <table>
             <thead>
               <tr>
                 <th>Fecha</th>
-                <th>Cliente</th>
-                <th>Celular</th>
-                <th>Modalidad / Distrito</th>
-                <th>Servicios</th>
+                <th>Clienta/e</th>
+                <th>Distrito / Mod.</th>
+                <th>Detalle</th>
                 <th>Total</th>
               </tr>
             </thead>
-            <tbody id="tabla-pedidos-body"></tbody>
+            <tbody id="tablaPedidosBody"></tbody>
           </table>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <script>
-    /* =====================================================================
-       CONFIGURACIÓN GENERAL Y DATOS INICIALES
-       ===================================================================== */
-    // Número de WhatsApp del negocio (formato internacional Perú: 51 + 9 dígitos)
+    /* ==========================================================================
+       LÓGICA DE APLICACIÓN — ROLL-IN-TIME (100% JAVASCRIPT NATIVO, SIN SERVIDOR)
+       ========================================================================== */
+
+    // IMPORTANTE: Clave de demostración solicitada. No es seguridad real porque
+    // cualquier código en el navegador es visible para el usuario.
+    const CLAVE_DEMO_EMPRENDEDORA = "rollintime26";
+
+    // Número de WhatsApp destino configurado según requerimiento
     const WHATSAPP_NEGOCIO = "51987654321";
 
-    // Clave local para guardar los pedidos en el navegador del celular
+    // Clave para guardar y leer pedidos en el almacenamiento local del navegador
     const STORAGE_KEY = "roll_in_time_pedidos_v1";
 
-    // AVISO: Esta clave de demostración ("rollintime26") es solo para uso local en
-    // el navegador y NO representa seguridad real ni protección de servidor.
-    const CLAVE_DEMO = "rollintime26";
-
-    // Catálogo oficial de los 5 servicios de Roll-In-Time (precios en soles por hora)
+    // Catálogo fijo de los 5 servicios solicitados
     const CATALOGO_SERVICIOS = [
       {
         id: "starter",
         nombre: "Paquete Starter",
         precio: 25,
-        descripcion: "Ideal para jugadores nuevos: introducción guiada y partida corta."
+        descripcion: "Ideal para tu primera sesión guiada con reglas simples y dados listos."
       },
       {
         id: "oneshot",
         nombre: "Paquete One-Shot",
         precio: 40,
-        descripcion: "Aventura completa de una sola sesión con historia autoconclusiva."
+        descripcion: "Aventura completa de principio a fin en una sola jornada épica."
       },
       {
-        id: "aventurero",
+        id: "campana_aventurero",
         nombre: "Campaña del Aventurero",
         precio: 100,
-        descripcion: "Sesión extendida con progresión de personajes y mapas personalizados."
+        descripcion: "Historia continua con progresión de personaje y ambientación personalizada."
       },
       {
-        id: "maestro",
+        id: "campana_maestro",
         nombre: "Campaña Maestro del Calabozo",
         precio: 150,
-        descripcion: "Experiencia inmersiva con escenografía, ambientación y campaña a medida."
+        descripcion: "Campaña extendida con mapas, miniaturas y narrativa a medida."
       },
       {
-        id: "dm",
+        id: "dungeon_master",
         nombre: "Dungeon Master",
         precio: 200,
-        descripcion: "Narrador experto dedicado exclusivamente a dirigir tu mesa privada."
+        descripcion: "Dirección profesional exclusiva para grupos, eventos o mesas privadas."
       }
     ];
 
-    // Costos de traslado por distrito cuando la modalidad es presencial
-    const TARIFAS_DISTRITO = {
-      "Surco": 10,
-      "Lince": 7,
-      "Pueblo Libre": 8,
-      "San Miguel": 10
-    };
-
-    // Estado en memoria del carrito y modalidad actual
+    // Estado del carrito en memoria
     let carrito = [];
-    let modalidadActual = "virtual";
 
-    /* =====================================================================
-       FUNCIONES DE FECHA Y FORMATO
-       ===================================================================== */
-    // Obtiene la fecha de hoy en formato local YYYY-MM-DD (sin desfase UTC)
-    function obtenerFechaHoyLocal() {
+    // Obtener fecha de hoy en formato local YYYY-MM-DD (sin desfase UTC)
+    function obtenerFechaHoyISO() {
       const hoy = new Date();
       const anio = hoy.getFullYear();
       const mes = String(hoy.getMonth() + 1).padStart(2, "0");
@@ -820,432 +699,417 @@
       return `${anio}-${mes}-${dia}`;
     }
 
-    // Suma días a la fecha de hoy para generar fechas válidas en los datos de ejemplo
-    function obtenerFechaFutura(diasExtra) {
-      const fecha = new Date();
-      fecha.setDate(fecha.getDate() + diasExtra);
-      const anio = fecha.getFullYear();
-      const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-      const dia = String(fecha.getDate()).padStart(2, "0");
-      return `${anio}-${mes}-${dia}`;
-    }
-
-    function formatearSoles(monto) {
-      return `S/ ${Number(monto).toFixed(2)}`;
-    }
-
-    /* =====================================================================
-       INICIALIZACIÓN DE DATOS DE PRUEBA EN LOCALSTORAGE
-       ===================================================================== */
-    function inicializarPedidos() {
-      const guardados = localStorage.getItem(STORAGE_KEY);
-      if (!guardados) {
-        // Precargamos 3 pedidos de prueba realistas para demostración
-        const pedidosDemo = [
-          {
-            id: "PED-1001",
-            cliente: "Camila Rojas",
-            celular: "984512309",
-            modalidad: "presencial",
-            distrito: "Surco",
-            direccion: "Av. Caminos del Inca 1420, Surco",
-            fecha: obtenerFechaFutura(2),
-            items: [{ nombre: "Paquete Starter", precio: 25, horas: 2, subtotal: 50 }],
-            costoModalidad: 10,
-            total: 60
-          },
-          {
-            id: "PED-1002",
-            cliente: "Juan Boza",
-            celular: "991234876",
-            modalidad: "presencial",
-            distrito: "San Miguel",
-            direccion: "Calle Mantaro 315, San Miguel",
-            fecha: obtenerFechaFutura(4),
-            items: [{ nombre: "Dungeon Master", precio: 200, horas: 3, subtotal: 600 }],
-            costoModalidad: 10,
-            total: 610
-          },
-          {
-            id: "PED-1003",
-            cliente: "Valeria Mendoza",
-            celular: "976543210",
-            modalidad: "virtual",
-            distrito: "Pueblo Libre",
-            direccion: "Sala privada en Discord",
-            fecha: obtenerFechaFutura(5),
-            items: [{ nombre: "Paquete One-Shot", precio: 40, horas: 2, subtotal: 80 }],
-            costoModalidad: 0,
-            total: 80
-          }
-        ];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidosDemo));
+    // Precargar 3 pedidos de ejemplo si aún no existen datos en localStorage
+    function inicializarDatosEjemplo() {
+      const existentes = localStorage.getItem(STORAGE_KEY);
+      if (existentes) {
+        try {
+          const parsed = JSON.parse(existentes);
+          if (Array.isArray(parsed) && parsed.length > 0) return;
+        } catch (e) {
+          // Si estuviera corrupto, se reinicia con los ejemplos
+        }
       }
+
+      const hoy = obtenerFechaHoyISO();
+      const pedidosPrueba = [
+        {
+          id: "PED-001",
+          nombre: "Camila Rojas",
+          celular: "984112233",
+          modalidad: "Presencial",
+          distrito: "Surco",
+          direccion: "Av. Primavera 1240, Surco",
+          fechaEntrega: hoy,
+          items: [{ nombre: "Paquete Starter", precioHora: 25, horas: 2, subtotal: 50 }],
+          totalHoras: 2,
+          subtotalServicios: 50,
+          costoModalidad: 10,
+          total: 60
+        },
+        {
+          id: "PED-002",
+          nombre: "Juan Boza",
+          celular: "991223344",
+          modalidad: "Presencial",
+          distrito: "San Miguel",
+          direccion: "Calle Mantaro 310, San Miguel",
+          fechaEntrega: hoy,
+          items: [{ nombre: "Dungeon Master", precioHora: 200, horas: 2, subtotal: 400 }],
+          totalHoras: 2,
+          subtotalServicios: 400,
+          costoModalidad: 10,
+          total: 410
+        },
+        {
+          id: "PED-003",
+          nombre: "Valeria Mendoza",
+          celular: "976554433",
+          modalidad: "Virtual",
+          distrito: "Virtual",
+          direccion: "Sala privada en Discord",
+          fechaEntrega: hoy,
+          items: [{ nombre: "Paquete One-Shot", precioHora: 40, horas: 3, subtotal: 120 }],
+          totalHoras: 3,
+          subtotalServicios: 120,
+          costoModalidad: 0,
+          total: 120
+        }
+      ];
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidosPrueba));
     }
 
-    function obtenerPedidos() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    /* =====================================================================
-       RENDERIZADO DEL CATÁLOGO Y MANEJO DEL CARRITO
-       ===================================================================== */
+    // Renderizar las tarjetas del catálogo de 5 servicios
     function renderizarCatalogo() {
-      const contenedor = document.getElementById("catalogo-contenedor");
-      contenedor.innerHTML = "";
-
-      CATALOGO_SERVICIOS.forEach((servicio) => {
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "servicio-item";
-        tarjeta.innerHTML = `
+      const contenedor = document.getElementById("listaServicios");
+      contenedor.innerHTML = CATALOGO_SERVICIOS.map((srv) => `
+        <article class="servicio-item">
           <div class="servicio-info">
             <div>
-              <div class="servicio-nombre">${servicio.nombre}</div>
-              <div class="servicio-desc">${servicio.descripcion}</div>
+              <div class="servicio-nombre">${srv.nombre}</div>
+              <div class="servicio-desc">${srv.descripcion}</div>
             </div>
-            <div class="servicio-precio">${formatearSoles(servicio.precio)} / h</div>
+            <div class="servicio-precio">S/ ${srv.precio}/h</div>
           </div>
           <div class="servicio-controles">
-            <div class="horas-grupo">
-              <label for="horas-${servicio.id}" style="margin:0;">Horas:</label>
-              <input type="number" id="horas-${servicio.id}" class="horas-input" min="1" max="12" value="1" />
+            <div class="horas-selector">
+              <label for="horas_${srv.id}">Horas:</label>
+              <input type="number" id="horas_${srv.id}" class="horas-input" min="1" max="24" value="1" />
             </div>
-            <button type="button" class="btn-agregar" onclick="agregarAlCarrito('${servicio.id}')">
+            <button type="button" class="btn-agregar" onclick="agregarAlCarrito('${srv.id}')">
               + Agregar
             </button>
           </div>
-        `;
-        contenedor.appendChild(tarjeta);
-      });
+        </article>
+      `).join("");
     }
 
-    function agregarAlCarrito(idServicio) {
-      const servicio = CATALOGO_SERVICIOS.find((s) => s.id === idServicio);
-      const inputHoras = document.getElementById(`horas-${idServicio}`);
-      const horas = parseInt(inputHoras.value, 10);
+    // Agregar servicio seleccionado al carrito
+    function agregarAlCarrito(servicioId) {
+      const servicio = CATALOGO_SERVICIOS.find((s) => s.id === servicioId);
+      if (!servicio) return;
 
-      if (!servicio || isNaN(horas) || horas < 1 || horas > 12) {
+      const inputHoras = document.getElementById(`horas_${servicioId}`);
+      let horas = parseInt(inputHoras.value, 10);
+      if (isNaN(horas) || horas < 1) {
+        horas = 1;
         inputHoras.value = 1;
-        return;
       }
 
-      // Si el servicio ya está en el carrito, sumamos las horas
-      const existente = carrito.find((item) => item.id === idServicio);
+      const existente = carrito.find((item) => item.id === servicioId);
       if (existente) {
         existente.horas += horas;
-        existente.subtotal = existente.horas * existente.precio;
+        existente.subtotal = existente.horas * existente.precioHora;
       } else {
         carrito.push({
           id: servicio.id,
           nombre: servicio.nombre,
-          precio: servicio.precio,
+          precioHora: servicio.precio,
           horas: horas,
-          subtotal: servicio.precio * horas
+          subtotal: horas * servicio.precio
         });
       }
 
-      inputHoras.value = 1;
-      document.getElementById("err-carrito").classList.remove("visible");
+      document.getElementById("errorCarrito").classList.remove("visible");
       renderizarCarrito();
-      actualizarTotales();
     }
 
-    function quitarDelCarrito(index) {
-      carrito.splice(index, 1);
+    // Quitar un ítem del carrito
+    function quitarDelCarrito(servicioId) {
+      carrito = carrito.filter((item) => item.id !== servicioId);
       renderizarCarrito();
-      actualizarTotales();
     }
 
+    // Actualizar visualización del carrito y los totales en soles
     function renderizarCarrito() {
-      const contenedor = document.getElementById("carrito-contenedor");
-      const badge = document.getElementById("contador-items");
-      badge.textContent = `${carrito.length} ${carrito.length === 1 ? "ítem" : "ítems"}`;
+      const contenedor = document.getElementById("contenedorCarrito");
+      const contador = document.getElementById("contadorItems");
+
+      const totalItems = carrito.reduce((acc, it) => acc + it.horas, 0);
+      contador.textContent = `${totalItems} ${totalItems === 1 ? "hora" : "horas"}`;
 
       if (carrito.length === 0) {
-        contenedor.innerHTML = `<p class="carrito-vacio">Aún no agregas servicios. Elige uno arriba y toca "Agregar".</p>`;
-        return;
-      }
-
-      contenedor.innerHTML = carrito
-        .map(
-          (item, idx) => `
-          <div class="carrito-item">
-            <div class="carrito-detalle">
-              <strong>${item.nombre}</strong>
-              <span>${item.horas} ${item.horas === 1 ? "hora" : "horas"} × ${formatearSoles(item.precio)}</span>
+        contenedor.innerHTML = `<p class="carrito-vacio">Aún no agregas servicios. Elige las horas arriba y toca "Agregar".</p>`;
+      } else {
+        contenedor.innerHTML = carrito.map((item) => `
+          <div class="carrito-linea">
+            <div>
+              <strong>${item.nombre}</strong><br />
+              <span style="color: var(--texto-secundario); font-size: 0.84rem;">
+                S/ ${item.precioHora} x ${item.horas} ${item.horas === 1 ? "hora" : "horas"}
+              </span>
             </div>
-            <div class="carrito-acciones">
-              <span class="carrito-subtotal">${formatearSoles(item.subtotal)}</span>
-              <button type="button" class="btn-quitar" onclick="quitarDelCarrito(${idx})">Quitar</button>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <strong>S/ ${item.subtotal.toFixed(2)}</strong>
+              <button type="button" class="btn-quitar" onclick="quitarDelCarrito('${item.id}')">Quitar</button>
             </div>
           </div>
-        `
-        )
-        .join("");
+        `).join("");
+      }
+
+      recalcularTotales();
     }
 
-    /* =====================================================================
-       CÁLCULO DE MODALIDAD Y TOTALES EN SOLES
-       ===================================================================== */
-    function seleccionarModalidad(tipo) {
-      modalidadActual = tipo;
-      document.getElementById("lbl-virtual").classList.toggle("selected", tipo === "virtual");
-      document.getElementById("lbl-presencial").classList.toggle("selected", tipo === "presencial");
+    // Obtener información de modalidad/distrito seleccionada
+    function obtenerModalidadSeleccionada() {
+      const select = document.getElementById("modalidad");
+      const opcion = select.options[select.selectedIndex];
+      const valor = select.value;
+      const distrito = opcion.getAttribute("data-distrito");
+      const costo = Number(opcion.getAttribute("data-costo"));
+      const esVirtual = valor === "virtual";
 
-      const lblDireccion = document.getElementById("lbl-direccion");
-      const inpDireccion = document.getElementById("inp-direccion");
-      if (tipo === "virtual") {
-        lblDireccion.textContent = "Plataforma o referencia virtual *";
-        inpDireccion.placeholder = "Ej. Discord, Roll20 o enlace de reunión";
+      return {
+        valor,
+        tipo: esVirtual ? "Virtual" : "Presencial",
+        distrito,
+        costo
+      };
+    }
+
+    // Ajustar etiqueta o placeholder según sea Virtual o Presencial
+    function actualizarCamposModalidad() {
+      const mod = obtenerModalidadSeleccionada();
+      const inputDir = document.getElementById("direccion");
+      if (mod.valor === "virtual") {
+        inputDir.placeholder = "Ej. Sala virtual Discord / Google Meet";
       } else {
-        lblDireccion.textContent = "Dirección exacta para la mesa presencial *";
-        inpDireccion.placeholder = "Ej. Av. Benavides 1234, Dpto. 301";
+        inputDir.placeholder = `Ej. Dirección exacta o referencia en ${mod.distrito}`;
       }
-
-      actualizarTotales();
+      recalcularTotales();
     }
 
-    function calcularCostoModalidad() {
-      if (modalidadActual === "virtual") {
-        return 0;
-      }
-      const distrito = document.getElementById("inp-distrito").value;
-      return TARIFAS_DISTRITO[distrito] || 0;
+    // Recalcular subtotal, costo de modalidad y total general en soles
+    function recalcularTotales() {
+      const subtotalServicios = carrito.reduce((sum, item) => sum + item.subtotal, 0);
+      const totalHoras = carrito.reduce((sum, item) => sum + item.horas, 0);
+      const mod = obtenerModalidadSeleccionada();
+      const total = subtotalServicios + mod.costo;
+
+      document.getElementById("resumenHoras").textContent = totalHoras;
+      document.getElementById("subtotalTexto").textContent = `S/ ${subtotalServicios.toFixed(2)}`;
+      document.getElementById("resumenModalidad").textContent =
+        mod.valor === "virtual" ? "Virtual" : `Presencial - ${mod.distrito}`;
+      document.getElementById("costoModalidadTexto").textContent = `S/ ${mod.costo.toFixed(2)}`;
+      document.getElementById("totalTexto").textContent = `S/ ${total.toFixed(2)}`;
+
+      return { subtotalServicios, totalHoras, mod, total };
     }
 
-    function actualizarTotales() {
-      const subtotal = carrito.reduce((acc, item) => acc + item.subtotal, 0);
-      const costoModalidad = calcularCostoModalidad();
-      const total = subtotal + costoModalidad;
-      const distrito = document.getElementById("inp-distrito").value;
-
-      document.getElementById("txt-subtotal").textContent = formatearSoles(subtotal);
-      document.getElementById("txt-detalle-movilidad").textContent =
-        modalidadActual === "virtual"
-          ? "Modalidad Virtual:"
-          : `Presencial (${distrito}):`;
-      document.getElementById("txt-movilidad").textContent = formatearSoles(costoModalidad);
-      document.getElementById("txt-total").textContent = formatearSoles(total);
-    }
-
-    /* =====================================================================
-       VALIDACIÓN ESTRICTA DE FORMULARIO Y ENVÍO A WHATSAPP
-       ===================================================================== */
-    function limpiarErrores() {
-      document.querySelectorAll(".error-msg").forEach((el) => el.classList.remove("visible"));
-    }
-
+    // Validar todos los campos del formulario antes de guardar y enviar
     function validarFormulario() {
-      limpiarErrores();
       let esValido = true;
 
-      // 1. Validar carrito con al menos 1 ítem
+      // 1. Carrito no vacío
+      const errCarrito = document.getElementById("errorCarrito");
       if (carrito.length === 0) {
-        document.getElementById("err-carrito").classList.add("visible");
+        errCarrito.classList.add("visible");
         esValido = false;
+      } else {
+        errCarrito.classList.remove("visible");
       }
 
-      // 2. Validar nombre (mínimo 3 caracteres)
-      const nombre = document.getElementById("inp-nombre").value.trim();
+      // 2. Nombre (mínimo 3 caracteres)
+      const nombre = document.getElementById("nombre").value.trim();
+      const errNombre = document.getElementById("errNombre");
       if (nombre.length < 3) {
-        document.getElementById("err-nombre").classList.add("visible");
+        errNombre.classList.add("visible");
         esValido = false;
+      } else {
+        errNombre.classList.remove("visible");
       }
 
-      // 3. Validar celular peruano (exactamente 9 dígitos y empieza con 9)
-      const celular = document.getElementById("inp-celular").value.trim();
+      // 3. Celular peruano: exactamente 9 dígitos y empieza con 9
+      const celular = document.getElementById("celular").value.trim();
+      const errCelular = document.getElementById("errCelular");
       if (!/^9\d{8}$/.test(celular)) {
-        document.getElementById("err-celular").classList.add("visible");
+        errCelular.classList.add("visible");
         esValido = false;
+      } else {
+        errCelular.classList.remove("visible");
       }
 
-      // 4. Validar distrito
-      const distrito = document.getElementById("inp-distrito").value;
-      if (!Object.prototype.hasOwnProperty.call(TARIFAS_DISTRITO, distrito)) {
-        document.getElementById("err-distrito").classList.add("visible");
-        esValido = false;
-      }
-
-      // 5. Validar dirección (mínimo 5 caracteres)
-      const direccion = document.getElementById("inp-direccion").value.trim();
+      // 4. Dirección / referencia (mínimo 5 caracteres)
+      const direccion = document.getElementById("direccion").value.trim();
+      const errDireccion = document.getElementById("errDireccion");
       if (direccion.length < 5) {
-        document.getElementById("err-direccion").classList.add("visible");
+        errDireccion.classList.add("visible");
         esValido = false;
+      } else {
+        errDireccion.classList.remove("visible");
       }
 
-      // 6. Validar fecha (no anterior a hoy)
-      const fecha = document.getElementById("inp-fecha").value;
-      const hoy = obtenerFechaHoyLocal();
-      if (!fecha || fecha < hoy) {
-        document.getElementById("err-fecha").classList.add("visible");
+      // 5. Fecha de entrega: obligatoria y no anterior a hoy
+      const fechaEntrega = document.getElementById("fechaEntrega").value;
+      const errFecha = document.getElementById("errFecha");
+      const hoy = obtenerFechaHoyISO();
+      if (!fechaEntrega || fechaEntrega < hoy) {
+        errFecha.classList.add("visible");
         esValido = false;
+      } else {
+        errFecha.classList.remove("visible");
       }
 
       return esValido;
     }
 
-    document.getElementById("form-pedido").addEventListener("submit", function (evento) {
-      evento.preventDefault();
-      const alerta = document.getElementById("alerta-pedido");
-      alerta.className = "alerta-estado";
+    // Obtener todos los pedidos almacenados en localStorage
+    function obtenerPedidosGuardados() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
 
+    // Guardar un nuevo pedido en localStorage y abrir WhatsApp con resumen
+    function procesarPedidoWhatsApp() {
       if (!validarFormulario()) {
-        alerta.textContent = "Revisa los campos marcados en rojo antes de continuar.";
-        alerta.classList.add("err");
         return;
       }
 
-      const nombre = document.getElementById("inp-nombre").value.trim();
-      const celular = document.getElementById("inp-celular").value.trim();
-      const distrito = document.getElementById("inp-distrito").value;
-      const direccion = document.getElementById("inp-direccion").value.trim();
-      const fecha = document.getElementById("inp-fecha").value;
+      const nombre = document.getElementById("nombre").value.trim();
+      const celular = document.getElementById("celular").value.trim();
+      const direccion = document.getElementById("direccion").value.trim();
+      const fechaEntrega = document.getElementById("fechaEntrega").value;
+      const { subtotalServicios, totalHoras, mod, total } = recalcularTotales();
 
-      const subtotal = carrito.reduce((acc, item) => acc + item.subtotal, 0);
-      const costoModalidad = calcularCostoModalidad();
-      const total = subtotal + costoModalidad;
-
-      // Construir objeto del nuevo pedido para guardar en localStorage
+      const pedidos = obtenerPedidosGuardados();
       const nuevoPedido = {
-        id: "PED-" + Date.now().toString().slice(-4),
-        cliente: nombre,
-        celular: celular,
-        modalidad: modalidadActual,
-        distrito: distrito,
-        direccion: direccion,
-        fecha: fecha,
+        id: `PED-${String(pedidos.length + 1).padStart(3, "0")}`,
+        nombre,
+        celular,
+        modalidad: mod.tipo,
+        distrito: mod.distrito,
+        direccion,
+        fechaEntrega,
         items: carrito.map((i) => ({ ...i })),
-        costoModalidad: costoModalidad,
-        total: total
+        totalHoras,
+        subtotalServicios,
+        costoModalidad: mod.costo,
+        total
       };
 
-      const pedidos = obtenerPedidos();
-      pedidos.unshift(nuevoPedido);
+      pedidos.push(nuevoPedido);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidos));
 
-      // Armar el texto del resumen para WhatsApp
-      const detalleServicios = nuevoPedido.items
-        .map((it) => `• ${it.nombre} (${it.horas}h): ${formatearSoles(it.subtotal)}`)
+      // Construir mensaje formateado para WhatsApp
+      const detalleLineas = nuevoPedido.items
+        .map((it) => `• ${it.nombre} (${it.horas}h) = S/ ${it.subtotal.toFixed(2)}`)
         .join("
 ");
 
-      const textoModalidad =
-        modalidadActual === "virtual"
-          ? "Virtual (S/ 0.00)"
-          : `Presencial - ${distrito} (${formatearSoles(costoModalidad)})`;
-
       const mensajeWhatsApp = [
-        `¡Hola Roll-In-Time! 🎲 Quiero confirmar este pedido:`,
-        ``,
-        `*Cliente:* ${nombre}`,
-        `*Celular:* ${celular}`,
-        `*Fecha:* ${fecha}`,
-        `*Modalidad:* ${textoModalidad}`,
-        `*Dirección/Ref:* ${direccion}`,
-        ``,
-        `*Servicios:*`,
-        detalleServicios,
-        ``,
-        `*TOTAL A PAGAR:* ${formatearSoles(total)}`
+        `*Nuevo Pedido Roll-In-Time* (${nuevoPedido.id})`,
+        `• Clienta/e: ${nombre}`,
+        `• Celular: ${celular}`,
+        `• Modalidad: ${mod.tipo}${mod.valor !== "virtual" ? " - " + mod.distrito : ""}`,
+        `• Dirección/Ref.: ${direccion}`,
+        `• Fecha: ${fechaEntrega}`,
+        `*Detalle del pedido:*`,
+        detalleLineas,
+        `• Costo modalidad: S/ ${mod.costo.toFixed(2)}`,
+        `*Total a pagar: S/ ${total.toFixed(2)}*`
       ].join("
 ");
 
       const urlWhatsApp = `https://wa.me/${WHATSAPP_NEGOCIO}?text=${encodeURIComponent(mensajeWhatsApp)}`;
 
-      // Reiniciar carrito y formulario tras guardar
+      const alerta = document.getElementById("mensajeConfirmacion");
+      alerta.textContent = `Pedido ${nuevoPedido.id} guardado correctamente. Abriendo WhatsApp...`;
+      alerta.style.display = "block";
+
+      // Actualizar panel si estuviera abierto y limpiar carrito
+      renderizarPanelAdmin();
       carrito = [];
       renderizarCarrito();
-      document.getElementById("form-pedido").reset();
-      document.getElementById("inp-fecha").value = obtenerFechaHoyLocal();
-      seleccionarModalidad("virtual");
-
-      alerta.textContent = "¡Pedido guardado! Abriendo WhatsApp con tu resumen...";
-      alerta.classList.add("ok");
 
       window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
-    });
+    }
 
-    /* =====================================================================
-       NAVEGACIÓN Y PANEL DE LA EMPRENDEDORA
-       ===================================================================== */
+    // Cambiar entre pestaña de cliente y panel de emprendedora
     function cambiarVista(vista) {
-      const vistaPedido = document.getElementById("vista-pedido");
-      const vistaAdmin = document.getElementById("vista-admin");
-      const btnPedido = document.getElementById("btn-tab-pedido");
-      const btnAdmin = document.getElementById("btn-tab-admin");
+      const vistaCliente = document.getElementById("vistaCliente");
+      const vistaAdmin = document.getElementById("vistaAdmin");
+      const tabCliente = document.getElementById("tabCliente");
+      const tabAdmin = document.getElementById("tabAdmin");
 
-      if (vista === "pedido") {
-        vistaPedido.classList.remove("seccion-oculta");
-        vistaAdmin.classList.add("seccion-oculta");
-        btnPedido.classList.add("active");
-        btnAdmin.classList.remove("active");
+      if (vista === "cliente") {
+        vistaCliente.classList.remove("hidden");
+        vistaAdmin.classList.add("hidden");
+        tabCliente.classList.add("active");
+        tabAdmin.classList.remove("active");
       } else {
-        vistaPedido.classList.add("seccion-oculta");
-        vistaAdmin.classList.remove("seccion-oculta");
-        btnPedido.classList.remove("active");
-        btnAdmin.classList.add("active");
+        vistaCliente.classList.add("hidden");
+        vistaAdmin.classList.remove("hidden");
+        tabCliente.classList.remove("active");
+        tabAdmin.classList.add("active");
       }
     }
 
-    function verificarClave() {
-      const claveIngresada = document.getElementById("inp-clave").value;
-      const errClave = document.getElementById("err-clave");
+    // Validar clave de demostración para entrar al panel de emprendedora
+    function ingresarPanel() {
+      const claveIngresada = document.getElementById("claveAdmin").value.trim();
+      const errClave = document.getElementById("errClave");
 
-      if (claveIngresada === CLAVE_DEMO) {
+      if (claveIngresada === CLAVE_DEMO_EMPRENDEDORA) {
         errClave.classList.remove("visible");
-        document.getElementById("inp-clave").value = "";
-        document.getElementById("admin-login").classList.add("seccion-oculta");
-        document.getElementById("admin-contenido").classList.remove("seccion-oculta");
-        renderizarPanelEmprendedora();
+        document.getElementById("adminLoginCard").classList.add("hidden");
+        document.getElementById("adminContenido").classList.remove("hidden");
+        renderizarPanelAdmin();
       } else {
         errClave.classList.add("visible");
       }
     }
 
-    function cerrarPanel() {
-      document.getElementById("admin-contenido").classList.add("seccion-oculta");
-      document.getElementById("admin-login").classList.remove("seccion-oculta");
+    // Cerrar vista del panel interno
+    function cerrarSesionAdmin() {
+      document.getElementById("claveAdmin").value = "";
+      document.getElementById("adminContenido").classList.add("hidden");
+      document.getElementById("adminLoginCard").classList.remove("hidden");
     }
 
-    function renderizarPanelEmprendedora() {
-      const pedidos = obtenerPedidos();
-      const tbody = document.getElementById("tabla-pedidos-body");
+    // Renderizar tabla de pedidos y total vendido en el panel
+    function renderizarPanelAdmin() {
+      const pedidos = obtenerPedidosGuardados();
+      const tbody = document.getElementById("tablaPedidosBody");
+      const kpiPedidos = document.getElementById("kpiPedidos");
+      const kpiTotalVendido = document.getElementById("kpiTotalVendido");
+
       const totalVendido = pedidos.reduce((sum, p) => sum + Number(p.total || 0), 0);
+      kpiPedidos.textContent = pedidos.length;
+      kpiTotalVendido.textContent = `S/ ${totalVendido.toFixed(2)}`;
 
-      document.getElementById("kpi-cantidad").textContent = pedidos.length;
-      document.getElementById("kpi-vendido").textContent = formatearSoles(totalVendido);
+      if (pedidos.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No hay pedidos registrados.</td></tr>`;
+        return;
+      }
 
-      tbody.innerHTML = pedidos
-        .map((p) => {
-          const serviciosTxt = p.items
-            .map((i) => `${i.nombre} (${i.horas}h)`)
-            .join(", ");
-          const modTxt =
-            p.modalidad === "virtual"
-              ? `Virtual (${p.distrito})`
-              : `Presencial - ${p.distrito}`;
-          return `
-            <tr>
-              <td>${p.fecha}</td>
-              <td><strong>${p.cliente}</strong><br><small>${p.direccion}</small></td>
-              <td>${p.celular}</td>
-              <td>${modTxt}</td>
-              <td>${serviciosTxt}</td>
-              <td><strong>${formatearSoles(p.total)}</strong></td>
-            </tr>
-          `;
-        })
-        .join("");
+      tbody.innerHTML = pedidos.slice().reverse().map((p) => {
+        const resumenServicios = (p.items || [])
+          .map((it) => `${it.nombre} (${it.horas}h)`)
+          .join(", ");
+        return `
+          <tr>
+            <td>${p.fechaEntrega}</td>
+            <td><strong>${p.nombre}</strong><br /><span style="color:var(--texto-secundario);">${p.celular}</span></td>
+            <td>${p.distrito}<br /><span style="color:var(--texto-secundario);">${p.direccion}</span></td>
+            <td>${resumenServicios}</td>
+            <td><strong>S/ ${Number(p.total).toFixed(2)}</strong></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     // Exportar todos los pedidos guardados a un archivo CSV descargable
     function exportarCSV() {
-      const pedidos = obtenerPedidos();
-      if (pedidos.length === 0) return;
+      const pedidos = obtenerPedidosGuardados();
+      if (pedidos.length === 0) {
+        alert("No hay pedidos para exportar.");
+        return;
+      }
 
       const encabezados = [
         "ID",
@@ -1256,68 +1120,62 @@
         "Distrito",
         "Direccion",
         "Servicios",
-        "Costo_Modalidad_PEN",
-        "Total_PEN"
+        "Total_Horas",
+        "Costo_Modalidad_Soles",
+        "Total_Soles"
       ];
 
       const filas = pedidos.map((p) => {
-        const servicios = p.items.map((i) => `${i.nombre} (${i.horas}h)`).join(" | ");
-        return [
+        const serviciosTxt = (p.items || [])
+          .map((it) => `${it.nombre} (${it.horas}h)`)
+          .join(" | ");
+        const valores = [
           p.id,
-          p.fecha,
-          p.cliente,
+          p.fechaEntrega,
+          p.nombre,
           p.celular,
           p.modalidad,
           p.distrito,
           p.direccion,
-          servicios,
+          serviciosTxt,
+          p.totalHoras,
           Number(p.costoModalidad).toFixed(2),
           Number(p.total).toFixed(2)
-        ]
-          .map((campo) => `"${String(campo).replace(/"/g, '""')}"`)
-          .join(",");
+        ];
+        return valores.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",");
       });
 
-      // Agregamos BOM UTF-8 (﻿) para que Excel en español abra tildes y símbolos bien
-      const contenidoCSV = "﻿" + [encabezados.join(","), ...filas].join("
-");
+      // BOM UTF-8 para que Excel abra tildes y caracteres en español correctamente
+      const contenidoCSV = "\uFEFF" + [encabezados.join(","), ...filas].join("\n");
       const blob = new Blob([contenidoCSV], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
 
       const enlace = document.createElement("a");
       enlace.href = url;
-      enlace.download = `pedidos_roll_in_time_${obtenerFechaHoyLocal()}.csv`;
+      enlace.download = `pedidos_roll_in_time_${obtenerFechaHoyISO()}.csv`;
       document.body.appendChild(enlace);
       enlace.click();
       document.body.removeChild(enlace);
       URL.revokeObjectURL(url);
     }
 
-    // Solo permitir dígitos en el campo de celular mientras se escribe
-    document.getElementById("inp-celular").addEventListener("input", function (e) {
-      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 9);
-    });
-
-    // Permitir entrar con Enter en el campo de clave
-    document.getElementById("inp-clave").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        verificarClave();
-      }
-    });
-
-    /* =====================================================================
-       ARRANQUE INICIAL DE LA APLICACIÓN
-       ===================================================================== */
-    window.addEventListener("DOMContentLoaded", () => {
-      inicializarPedidos();
+    // Inicialización al cargar la página
+    document.addEventListener("DOMContentLoaded", () => {
+      inicializarDatosEjemplo();
       renderizarCatalogo();
       renderizarCarrito();
-      const hoy = obtenerFechaHoyLocal();
-      const inputFecha = document.getElementById("inp-fecha");
+
+      // Fijar fecha mínima en el selector como hoy
+      const hoy = obtenerFechaHoyISO();
+      const inputFecha = document.getElementById("fechaEntrega");
       inputFecha.min = hoy;
       inputFecha.value = hoy;
-      actualizarTotales();
+
+      // Permitir solo dígitos en el campo de celular
+      const inputCelular = document.getElementById("celular");
+      inputCelular.addEventListener("input", () => {
+        inputCelular.value = inputCelular.value.replace(/\D/g, "").slice(0, 9);
+      });
     });
   </script>
 </body>
